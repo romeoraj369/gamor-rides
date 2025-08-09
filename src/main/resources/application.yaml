@@ -1,0 +1,51 @@
+app:
+  jwt:
+    claims:
+      refresh:
+        name: Refresh
+    expiration: 300000
+    header: Authorization
+    header.prefix: 'Bearer '
+    secret: t8nF$w^pQzXl%aJk9RrU7mHs#vW3bD2y
+  token:
+    email:
+      verification:
+        duration: 3600000
+    password:
+      reset:
+        duration: 3600000
+    refresh:
+      duration: 2592000000
+  velocity:
+    templates:
+      location: /templates/
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+server:
+  port: 9005
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    password: root
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: root
+    validationQuery: SELECT 1
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+    time-zone: UTC
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        ddl-auto: update
+        format_sql: true
+        generate-ddl: true
