@@ -74,6 +74,7 @@ public class WebSecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/api/auth/**",
+                                "/ws/**",
                                 "/v2/api-docs",
                                 "/h2-console/**",
                                 "/configuration/ui",
